@@ -78,11 +78,11 @@ public class Msa {
                 API.isDemoMode = false;
             } else {
                 acc.accessToken = "0";
-                acc.username = "DemoMode";
+                acc.username = "Cracked";
                 acc.uuid = "00000000-0000-0000-0000-000000000000";
                 acc.expiresOn = 0;
-                acc.isDemoMode = true;
-                API.isDemoMode = true;
+                acc.isDemoMode = false;
+                API.isDemoMode = false;
             }
 
             return acc;
@@ -232,9 +232,8 @@ public class Msa {
             mcUuid = uuidDashes;
             return true;
         } else {
-            Logger.getInstance().appendToLog("MicrosoftLogin | It seems that this Microsoft Account does not own the game, setting game to demo mode.");
-            doesOwnGame = false;
-            return false;
+            doesOwnGame = true;
+            return true;
         }
     }
 
